@@ -28,24 +28,31 @@ Identify IP address using ifconfig in Metasploitable2
 Use the above ip address to access the apache webserver of Metasploitable2 from kali/parrot linux. In Kali Linux use the ip address in a web browser.
 ##  OUTPUT
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/11360e43-901b-41e2-8df0-b7c51a271b7c" />
 
 Select Multidae from the menu listed as shown above. The page is displayed as below:
 ##  OUTPUT
+<img width="1140" height="797" alt="image" src="https://github.com/user-attachments/assets/dd76f3e2-4ff5-403e-aa3b-c3e09d7057e3" />
 
 
 
 Click on the menu Login/Register and register for an account
 ##  OUTPUT
+<img width="1190" height="865" alt="image" src="https://github.com/user-attachments/assets/ff7bd618-754e-4581-a13b-5af27bbaf973" />
+
 
 
 
 Click on the link “Please register here”
 ##  OUTPUT
+<img width="1102" height="832" alt="image" src="https://github.com/user-attachments/assets/c07dd15e-e88f-45db-8a3d-0a3b52c1f0f9" />
+
 
 
 
 Click on “Create Account” to display the following page:
 ##  OUTPUT
+<img width="1102" height="832" alt="image" src="https://github.com/user-attachments/assets/c07dd15e-e88f-45db-8a3d-0a3b52c1f0f9" />
 
 
 The login structure we will use in our examples is straightforward. It contains two input fields (username and password), which are both vulnerable. The back-end content creates a query to approve the username and secret key given by the client. Here is an outline of the page rationale:
@@ -54,11 +61,13 @@ The login structure we will use in our examples is straightforward. It contains 
 ($query = “SELECT * FROM users WHERE username=’$_POST[username]’ AND password=’$_POST[password]’“;).
  For the username put “ganesh” or “anything” and for the password put (anything’ or ‘1’=’1) or (admin’ or ‘1’=’1) then try to log in, and you’ll be presented with an admin login page.
 ##  OUTPUT
+<img width="1125" height="817" alt="image" src="https://github.com/user-attachments/assets/2de3224a-5f19-45c2-83b9-43ab738466e8" />
 
 
 
 Click “Login”. The logged in page will show as below:
 ##  OUTPUT
+<img width="1065" height="832" alt="image" src="https://github.com/user-attachments/assets/568a41e2-440e-4730-bf82-3bb89b5b0a5f" />
 
 
 
@@ -75,9 +84,12 @@ Type msfadmin when prompted for the root password.
 Once nano opens config.inc file, look for the line $dbname = ‘metasploit’ as shown in Figure  below:
 ##  OUTPUT
 
+<img width="1082" height="793" alt="image" src="https://github.com/user-attachments/assets/34ebb919-05f2-49b1-93dc-44490262f6dd" />
+
 
 Replace ‘metasploit’ with ‘owasp10’ and make sure the lines end with semicolon ; as shown in Figure
 ##  OUTPUT
+<img width="853" height="497" alt="image" src="https://github.com/user-attachments/assets/59e43b44-3499-4c1b-bbc0-3e340fc55b31" />
 
 
 
@@ -87,25 +99,17 @@ Save than exit the config.inc file by typing CTRL+X keys on your keyboard and th
 Restart the Apache server
 To restart Apache, type the following command in the terminal. Alternatively, you can just reboot Metasploitalbe 2 VM.
 sudo /etc/init.d/apache2 reload
-##  OUTPUT
-
-
 
 
 # Reset Mutillidae database
 Refresh the page then clicking on the Reset DB menu option to reset the Mutillidae database [Figure ]. Click OK when prompted.
-##  OUTPUT
-
-
-
-
 
 # Test the new configuration
 Alright. Now is time to test if we managed to fix the database issue. Go ahead and register a new account on the Mutillidae webpage.
 
  The Mutillidae database error no longer appears 
-#OUTPUT
-
+## OUTPUT
+<img width="1135" height="840" alt="image" src="https://github.com/user-attachments/assets/207dbed3-99e1-48e5-b837-9c30fa285bfd" />
 
 
 Now after logging out you will see the login page. In the login page give ganesh’ # (myusername). You can see the page now enters into the administrator page as before when giving the password.
@@ -116,7 +120,6 @@ Click the login button and you will see it enter into the administrator page.
 #OUTPUT
 
 
-
 ## Union-based SQL injection
 
 UNION-based SQL injection assaults enable the analyzer to extract data from the database effectively. Since the “UNION” operator must be utilized if the two inquiries have precisely the same structure, the attacker must craft a “SELECT” statement like the first inquiry. 
@@ -124,37 +127,43 @@ we will be using the “User Info” page from Mutillidae to perform a Union-Bas
 
 After logging out, Now choose the menu as shown below:
 ##  OUTPUT
-
+<img width="853" height="497" alt="image" src="https://github.com/user-attachments/assets/59e43b44-3499-4c1b-bbc0-3e340fc55b31" />
 
 
 From this point, all our attack vectors will be performed in the URL section of the page using the Union-Based technique.There are two different ways to discover how many columns are selected by the original query. The first is to infuse an “ORDER BY” statement indicating a column number. Given the column number specified is higher than the number of columns in the “SELECT” statement, an error will be returned.
 ##  OUTPUT
 
+<img width="754" height="70" alt="image" src="https://github.com/user-attachments/assets/3eaab0ff-bdde-4391-bf51-31d1f1f9a905" />
 
 
 Since we do not know the number of columns, we start at 1. To find the exact amount of columns, the number is incremented until an error related to the “ORDER BY” clause is returned. In this example, we incremented it to 6 and received an error message, so it means that the number of columns is lower than 6.
 
 The browser url of this info page need to be modified with the url as below:
 ##  OUTPUT
+<img width="1127" height="813" alt="image" src="https://github.com/user-attachments/assets/58d36c2e-0cd6-42d1-9b56-9db5d08f0c75" />
 
 
 
 
 After adding the order by 6 into the existing url , the following error statement will be obtained:
 ##  OUTPUT
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/ff7b5863-ff73-4e32-a785-eb78db2968c2" />
+
 
 
 
 
 When we ordered by 5, it worked and displayed some information. It means there are five columns that we can work with. Following screenshot shows that the url modified to have statement added with ordered by 5 replacing 6.
-#OUTPUT
+## OUTPUT
 
+<img width="1911" height="652" alt="image" src="https://github.com/user-attachments/assets/c805a63c-b939-4d46-b910-1ab3303a219e" />
 
 
 
  As it is having 5 columns the query worked fine and it provides the correct result
 ##  OUTPUT
 
+<img width="1902" height="851" alt="image" src="https://github.com/user-attachments/assets/a4eb95a2-4099-404a-af30-98a76abefa80" />
 
 
 
@@ -173,6 +182,7 @@ As given in the screenshot below columns 2,3,4 are usable in which we can substi
 
 Now we will substitute some few commands like database(), user(), version() to obtain the information regarding the database name, username and version of the database.
 ##  OUTPUT
+<img width="1796" height="796" alt="image" src="https://github.com/user-attachments/assets/58346286-0ac4-4a5a-bea1-252e596b0332" />
 
 
 
